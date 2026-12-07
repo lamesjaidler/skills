@@ -44,10 +44,10 @@ Every proposed edit keeps the PRD traceable:
 Example findings:
 
 > **BLOCKER — docs/prd/expense-approvals.md:31 (R4):** says managers "approve or reject" a claim but not what the employee can do after a rejection; the spec writer must invent whether a rejected claim can be resubmitted.
-> *Edit (add after Q2, line 48):* "Q3. Can an employee fix and resubmit a rejected claim, or must they file a new one? Waiting on the PRD owner." *Recommended answer:* fix and resubmit, so the manager's reason stays with the claim.
+> *Edit (add after Q2, line 48):* "- Q3. Can an employee fix and resubmit a rejected claim, or must they file a new one? Waiting on the PRD owner." *Recommended answer:* fix and resubmit, so the manager's reason stays with the claim.
 
 > **RISK — docs/prd/expense-approvals.md:9 (Problem):** "most late claims come from field staff" is stated as fact with no source and no `A` item.
-> *Edit:* delete the sentence from line 9 and add "A4. Most late claims come from field staff. Nobody has checked this."
+> *Edit:* delete the sentence from line 9 and add "- A4. Most late claims come from field staff. Nobody has checked this."
 
 ## Fixing the PRD
 

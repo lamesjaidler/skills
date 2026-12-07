@@ -58,9 +58,11 @@ Added to the marketplace. **Experimental.**
 
 ### [0.12.1] — 2026-12-07
 
-- `create-raw-prd`: requirements are now written as a bullet list
-  (`- R1. As a ...`). Before, each `R` line was plain text, so Markdown
-  joined them into one paragraph.
+- `create-raw-prd`: requirements, assumptions and open questions are now
+  written as bullet lists (`- R1. As a ...`, `- A1.`, `- Q1.`). Before, each
+  line was plain text, so Markdown joined them into one paragraph.
+- `critique-prd`: its example edits add `A` and `Q` items as bullets too, so
+  a critique's additions match the list they go into.
 
 ### [0.12.0] — 2026-11-20
 

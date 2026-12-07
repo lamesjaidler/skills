@@ -58,8 +58,8 @@ Status: raw draft, not yet critiqued · <YYYY-MM-DD>
 - R1. As a <user>, I want <capability>, so that <benefit>.
 
 ## Assumptions & open questions
-A1. <belief the PRD rests on that nobody has confirmed>
-Q1. <decision the user deferred>, waiting on <who>.
+- A1. <belief the PRD rests on that nobody has confirmed>
+- Q1. <decision the user deferred>, waiting on <who>.
 
 ## Risks
 <what could make this fail, from the user's answers>
