@@ -56,6 +56,12 @@ Added to the marketplace. **Experimental.**
 
 ## product-development
 
+### [0.12.1] — 2026-12-07
+
+- `create-raw-prd`: requirements are now written as a bullet list
+  (`- R1. As a ...`). Before, each `R` line was plain text, so Markdown
+  joined them into one paragraph.
+
 ### [0.12.0] — 2026-11-20
 
 - `create-raw-prd`: the PRD is now one page, 500 words at most, with one

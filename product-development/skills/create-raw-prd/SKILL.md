@@ -55,7 +55,7 @@ Status: raw draft, not yet critiqued · <YYYY-MM-DD>
 <each thing v1 leaves out, with the user's reason>
 
 ## Requirements
-R1. As a <user>, I want <capability>, so that <benefit>.
+- R1. As a <user>, I want <capability>, so that <benefit>.
 
 ## Assumptions & open questions
 A1. <belief the PRD rests on that nobody has confirmed>
