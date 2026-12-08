@@ -56,6 +56,18 @@ Added to the marketplace. **Experimental.**
 
 ## product-development
 
+### [0.13.0] — 2026-12-08
+
+- `create-spec`: new optional first step, build vs buy. It asks whether to
+  search the web for existing products, open-source projects and services
+  that already meet the PRD. If you say yes, a fresh subagent returns one
+  table: solution, a one-sentence description, its website, and a match
+  score from 1 to 10 (10 meets every PRD requirement). The brainstorm then
+  starts by asking whether to build on one of them, the spec keeps the table
+  under `## Build vs buy`, and the hand-off names the choice. In testing,
+  the same search with no format given came back as 900–1,000 words of
+  prose, with no scores and no single table.
+
 ### [0.12.1] — 2026-12-07
 
 - `create-raw-prd`: requirements, assumptions and open questions are now
