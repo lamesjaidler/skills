@@ -56,6 +56,22 @@ Added to the marketplace. **Experimental.**
 
 ## product-development
 
+### [0.14.0] — 2026-12-16
+
+- `create-spec`: new optional step 2, design, between build vs buy and the
+  brainstorm. If the PRD needs a new UI, a fresh subagent builds three
+  `apply-laws-of-ux` prototypes on one "Design" artifact (not as local
+  files); you comment on them and pick one or ask for a mix. Then,
+  unless the picked prototype already shows the whole design, it makes a
+  design artifact (from the Artifact type titled "Design", as `/design`
+  does) showing the parts, data flow and user flows. You comment on the
+  artifact; it reads each comment, revises, replies and resolves, until you
+  say the design is final. Both artifacts are made from the Artifact type
+  titled "Design", as `/design` does; without it, the step is skipped. The brainstorm starts from that design and asks
+  only about what it leaves open. The old "Pick the UI" step after
+  `stop-and-think` is removed: UI prototypes now come only from the design
+  step. The hand-off gains a `Design:` line.
+
 ### [0.13.0] — 2026-12-08
 
 - `create-spec`: new optional first step, build vs buy. It asks whether to
