@@ -16,13 +16,14 @@ A [Claude Code](https://code.claude.com) plugin marketplace of small agent skill
 | `product-development` | `build-from-spec` | Going from a spec to a reviewed PR takes six separate skill runs, and each hand-off is a chance to stall, skip a review, or review your own work. | Put the spec on its own branch or worktree, then run `/product-development:build-from-spec <spec path>`. Fresh subagents write the plan (`superpowers:writing-plans`) and critique it against the spec, applying fixes. You answer only the decisions it needs, one at a time. It implements the plan with `superpowers:subagent-driven-development`, then fresh subagents run `/simplify` and `/security-review` and fix what they find. It pushes the branch, opens a PR into `main`, and rewrites it with `update-pr`. Last, it summarises the work in the chat with `summarise`. Only you can start it; it never fires on its own. Needs `superpowers` (installs as a dependency) and the `gh` CLI, signed in. |
 | `product-development` | `improve-workflow` | Workflow skills only get better when someone notices a failure and remembers to fix it, and a fix written straight after a bad run is a guess that may not stop it happening again. | Run `/product-development:improve-workflow` at the end of a `/create-prd`, `/create-spec` or `/build-from-spec` session. A fresh subagent reviews the run from its transcript and lists where a skill let the agent go wrong, blaming the skill where the problem started (an earlier session's spec or PRD included). "No change needed" is the usual result. You pick which findings to pursue. Each fix is tested with `superpowers:writing-skills` (a replay that fails first, then passes with the edit), or marked untested when no faithful replay exists. You approve the diff; it opens a PR on your skills checkout, in general terms with no product details, and stops. You merge and release. Only you can start it; it never fires on its own. Needs a local checkout of this marketplace you can push to, `superpowers` (installs as a dependency), `jq`, and the `gh` CLI, signed in. |
 | `product-development` | `summarise` | A long PRD, spec or plan written by an agent hides the choices it made for you, so you approve it without seeing them. After an agent carries out a plan, you can't easily tell what it actually did. | Run `/summarise <path>`, or ask to summarise a PRD, spec or plan. You get the doc's decisions and the items it leaves open for you, each with a pointer to its section or ID, in short ASD-STE100 sentences. After a plan has been carried out, it reads the branch's commits instead and lists what was done, what changed from the plan, what was not done, and what needs you. It changes no files and makes no critique; a summary of carried-out work ends by pointing to the code-review skill. `build-from-spec` also calls it at the end of a run. |
+| `product-development` | `best-of-n` | One agent tends to settle on its first idea, and it is a biased judge of its own work. | Run `/best-of-n <problem>`, or ask for several agents to solve something separately and a reviewer to pick the best. You confirm the criteria and angles once. Then 5 agents (or your number) each propose one solution without seeing the others, and a fresh reviewer checks their main claims, scores them against your criteria and picks one. It carries nothing out until you ask. Uses more tokens than a single agent. |
 | `qualitative-product-research` | `practicing-user-interviews` | You're about to interview real users, but untrained questions lean on opinions and hypotheticals that produce flattering, useless answers — and there's nowhere safe to practice. | Run it in your app's repo and say "be a user I can interview". It plays a persona grounded in the repo and coaches each question toward specific past behaviour, live. |
 | `qualitative-product-research` | `live-interview-copilot` | Mid-interview, under time pressure, it's hard to pick the best next question — easy to ask double-barrelled or leading ones and waste the session. | Start it before a live call, give it the research goal, then paste each reply. You get one short, speakable next question back per turn. |
 
 Each plugin bundles the skills for one area of product work: `product-development` drafts and critiques the PRD (the *what*), turns it into a finalised spec, prototypes or critiques the UI, reviews the spec and plan (the *how*), steps back to check a design is the right approach, summarises a PRD, spec or plan before you approve it, rewrites PR descriptions, builds a spec end to end into a PR, and reviews each workflow run to improve the skills; `qualitative-product-research` runs the discovery interviews.
 
 > [!WARNING]
-> **Experimental.** `product-development` is `v0.10.0` and `qualitative-product-research` is `v0.1.0`; both are only lightly tested. Expect rough edges and breaking changes. Feedback and issues welcome.
+> **Experimental.** `product-development` is `v0.15.0` and `qualitative-product-research` is `v0.1.0`; both are only lightly tested. Expect rough edges and breaking changes. Feedback and issues welcome.
 
 ## Install
 
@@ -73,7 +74,7 @@ skills/                                  # repo root = the marketplace
 │   └── skills/
 │       ├── practicing-user-interviews/SKILL.md
 │       └── live-interview-copilot/SKILL.md
-├── product-development/                 # plugin (11 skills; depends on mattpocock-skills, superpowers)
+├── product-development/                 # plugin (13 skills; depends on mattpocock-skills, superpowers)
 │   ├── .claude-plugin/plugin.json
 │   └── skills/
 │       ├── create-prd/SKILL.md          # runs create-raw-prd, critique-prd in a fresh subagent, then summarise
@@ -86,6 +87,9 @@ skills/                                  # repo root = the marketplace
 │       ├── summarise/SKILL.md
 │       ├── update-pr/SKILL.md
 │       ├── build-from-spec/SKILL.md     # plan → critique → implement → simplify → security review → PR → summary
+│       ├── best-of-n/
+│       │   ├── SKILL.md
+│       │   └── best-of-n.js         # workflow script: N proposers, then one reviewer
 │       └── apply-laws-of-ux/
 │           ├── SKILL.md
 │           └── laws.md              # the 30 laws, grouped into seven lenses

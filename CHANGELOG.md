@@ -56,6 +56,14 @@ Added to the marketplace. **Experimental.**
 
 ## product-development
 
+### [0.15.0] — 2026-12-23
+
+- New skill `best-of-n`: 5 agents (or your number) each propose one solution
+  from a different angle without seeing the others, then a fresh reviewer
+  checks their main claims, scores them against criteria you confirmed first,
+  and picks one. A bundled workflow script runs the agents, so every run has
+  the same shape.
+
 ### [0.14.0] — 2026-12-16
 
 - `create-spec`: new optional step 2, design, between build vs buy and the
