@@ -56,6 +56,17 @@ Added to the marketplace. **Experimental.**
 
 ## product-development
 
+### [0.16.0] — 2026-12-23
+
+- `create-spec`: new optional step 2, best of N, between build vs buy and the
+  design. It runs `best-of-n` on the PRD (6 agents) after you confirm the
+  criteria and angles. The design and spec start from the winner, and the
+  build-or-buy question is skipped because the winner settles it. The spec
+  records the choice under `## Solutions considered`, `stop-and-think` can't
+  replace the winner without asking you, and the hand-off gains a `Solution:`
+  line.
+- `improve-workflow`: `best-of-n` is now one of the skills a finding can blame.
+
 ### [0.15.0] — 2026-12-23
 
 - New skill `best-of-n`: 5 agents (or your number) each propose one solution
