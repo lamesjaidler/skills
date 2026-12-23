@@ -22,7 +22,7 @@ The PRD is the file the user named. If they named none, ask for its path. The PR
 2. **Best of N (optional).** Read the PRD and the code the feature builds on. Then ask with one AskUserQuestion: have 5 agents each propose a different solution to the PRD, and a reviewer pick the best, before the design? Say that it uses 6 agents. Options: **Run** and **Skip**. Recommend **Run** when the PRD leaves the approach open, **Skip** when the existing code mostly dictates it. On **Skip**, go to step 3. On **Run**, call the Skill tool with `product-development:best-of-n` and follow it, with these changes:
    - **Brief.** The problem is the PRD's problem and goal. The context is its requirements, non-goals and constraints, its absolute path, the code the feature builds on, and step 1's table if there is one. The criteria come from its goals and metrics. Each angle is a whole approach that could meet the PRD. If there is a table, one angle builds on its best match.
    - **Confirm.** Always send its confirmation message and wait: the angles decide how much of the solution space gets covered.
-   - **Carry on.** After its report, go straight on to step 3 in the same turn, in place of its offer and stop. Don't ask the user to approve the pick.
+   - **Report, then carry on.** Write its full report in the chat (pick, scores table, why the others lost, checked claims, biggest risk) before anything else, so the user can object to the pick. Then go straight on to step 3 in the same turn, in place of its offer and stop. Don't ask the user to approve the pick.
 
    **The winner** is the solution the reviewer picked, or the one the user chooses instead if they object. If the reviewer picked none or the run failed, say so and go on as if this step was skipped.
 
