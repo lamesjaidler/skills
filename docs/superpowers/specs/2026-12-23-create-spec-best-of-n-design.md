@@ -45,7 +45,8 @@ This step covers more of the solution space before the approach is fixed.
 - **Spec** gets `## Solutions considered`: the winner, why it won, one line on why each other
   proposal lost, and the biggest risk.
 - **`stop-and-think`:** replacing the winner counts as a conflict, so the user is asked first.
-- **Hand-off** gains a line: `Solution: <the winner's title, or "skipped">`.
+- **Hand-off** gains a line: `Solution: <the winner's title, "none good enough", "run failed", or
+  "skipped">`.
 
 ## Other files
 
